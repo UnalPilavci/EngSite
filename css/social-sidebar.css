@@ -1,0 +1,104 @@
+/* =========================================================================
+   SOCIAL SIDEBAR SECTION (FLOATING)
+   Premium Glassmorphism & Neon Hover Effects
+   ========================================================================= */
+
+.social-sidebar-container {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 20px 10px;
+    border-radius: 40px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s ease;
+}
+
+.social-sidebar-container:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+}
+
+.social-sidebar-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    color: var(--color-navy);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+.social-sidebar-line {
+    width: 2px;
+    height: 40px;
+    background-color: var(--color-orange);
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+.social-sidebar-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar-social-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    background: var(--color-navy);
+    /* Default dark background for contrast */
+}
+
+/* Base Neon Glow effect on hover */
+.sidebar-social-btn:hover {
+    transform: translateY(-5px) scale(1.1);
+    color: white;
+}
+
+/* LinkedIn specific colors */
+.sidebar-social-btn.linkedin:hover {
+    background-color: #0077b5;
+    box-shadow: 0 0 15px rgba(0, 119, 181, 0.6), 0 0 30px rgba(0, 119, 181, 0.4);
+}
+
+/* Facebook specific colors */
+.sidebar-social-btn.facebook:hover {
+    background-color: #1877f2;
+    box-shadow: 0 0 15px rgba(24, 119, 242, 0.6), 0 0 30px rgba(24, 119, 242, 0.4);
+}
+
+/* Instagram specific gradient & glow */
+.sidebar-social-btn.instagram:hover {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    box-shadow: 0 0 15px rgba(220, 39, 67, 0.6), 0 0 30px rgba(220, 39, 67, 0.4);
+}
+
+/* Responsive Rules: Hide on small mobile devices to avoid blocking content */
+@media (max-width: 768px) {
+    .social-sidebar-container {
+        display: none;
+    }
+}

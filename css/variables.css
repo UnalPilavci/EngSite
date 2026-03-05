@@ -1,0 +1,63 @@
+/* =========================================================================
+   VARIABLES & DESIGN SYSTEM
+   ========================================================================= */
+
+:root {
+    /* Color Palette */
+    --color-navy: #0F172A;
+    /* Corporate Navy Blue */
+    --color-navy-light: #1E293B;
+    --color-steel-light: #94A3B8;
+    /* Steel Gray Light */
+    --color-steel-dark: #334155;
+    /* Steel Gray Dark */
+    --color-orange: #F97316;
+    /* Accent / CTA Orange */
+    --color-orange-hover: #EA580C;
+
+    /* Theme Colors (Light Theme Default) */
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #F8FAFC;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --border-color: #E2E8F0;
+
+    /* High-Tech / Dark Theme Sections */
+    --bg-dark-primary: #0B1120;
+    --bg-dark-secondary: #0F172A;
+    --text-dark-primary: #F8FAFC;
+    --text-dark-secondary: #94A3B8;
+
+    /* Typography */
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    /* 8px */
+    --spacing-sm: 1rem;
+    /* 16px */
+    --spacing-md: 1.5rem;
+    /* 24px */
+    --spacing-lg: 2rem;
+    /* 32px */
+    --spacing-xl: 4rem;
+    /* 64px */
+    --spacing-xxl: 6rem;
+    /* 96px */
+
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-full: 9999px;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+    /* Transitions */
+    --transition-fast: 150ms ease-in-out;
+    --transition-base: 300ms ease-in-out;
+}

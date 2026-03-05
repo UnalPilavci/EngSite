@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hizmet Detayları - XYZ Mühendislik</title>
+
+    <!-- Google Fonts: Montserrat & Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Main StyleSheet -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/detail.css">
+</head>
+
+<body class="reveal">
+
+    <div id="detail-hero-root"></div>
+
+    <section class="detail-container">
+        <div class="container">
+            <div class="detail-wrapper">
+                <div id="detail-content-root"></div>
+                <div id="detail-sidebar-root"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+            <h3 class="section-subtitle"><i class="fa-solid fa-images"></i> Hizmet <span
+                    class="text-orange">Galerisi</span></h3>
+
+            <div class="gallery-slider-wrapper">
+                <button class="slider-btn prev" id="gallery-prev"><i class="fas fa-chevron-left"></i></button>
+                <div class="gallery-grid" id="gallery-container">
+                    <!-- Images loaded via JS -->
+                </div>
+                <button class="slider-btn next" id="gallery-next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="lightbox">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <footer class="simple-footer">Unal tarafından geliştirilmiştir.</footer>
+    <div id="mobile-menu-root"></div>
+    <div id="social-sidebar-root"></div>
+
+    <script>
+        const servicesData = {
+            'proje-tasarim': {
+                title: 'XYZ Proje ve Tasarım',
+                tagline: 'Geleceğin Yapılarını Bugün Tasarlıyoruz.',
+                description: 'Endüstriyel tesislerin kalbi tasarım masasında atar. XYZ Mühendislik olarak, en karmaşık mühendislik problemlerine estetik ve fonksiyonel çözümler üretiyoruz. Modern BIM (Yapı Bilgi Modellemesi) teknikleri kullanarak, projenizin her aşamasını dijital ortamda kusursuzca planlıyoruz.',
+                mainImage: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1631&auto=format&fit=crop',
+                features: ['Mekanik ve Statik Hesaplamalar', 'Endüstriyel Mimari Tasarım', '3D Görselleştirme', 'Maliyet Analizi ve Planlama'],
+                gallery: [
+                    'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1631&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1470&auto=format&fit=crop'
+                ]
+            },
+            'endustriyel-insaat': {
+                title: 'Endüstriyel İnşaat',
+                tagline: 'Sanayinin Gücünü Yapılara Taşıyoruz.',
+                description: 'Fabrika binaları, hangarlar ve lojistik merkezler gibi ağır sanayi yapılarında uzmanlaşmış ekibimizle, iş güvenliğinden ödün vermeden en hızlı inşa süreçlerini yönetiyoruz. Betonarme ve çelik hibrit sistemlerle dayanıklı yapılar inşa ediyoruz.',
+                mainImage: 'https://images.unsplash.com/photo-1516937941344-00b4e0337589?q=80&w=1470&auto=format&fit=crop',
+                features: ['Anahtar Teslim Fabrika İnşası', 'Zemin Güçlendirme Uygulamaları', 'Ağır Sanayi Temelleri', 'Lojistik Depo Sistemleri'],
+                gallery: [
+                    'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1503387822683-145c17eb0472?q=80&w=1470&auto=format&fit=crop'
+                ]
+            },
+            'celik-insaat': {
+                title: 'XYZ Çelik İnşaat',
+                tagline: 'Dayanıklılığın ve Hızın Çelikle Buluşması.',
+                description: 'Yüksek dayanıklılığa sahip çelik konstrüksiyon yapılarımız, projelerinize hız ve güven katar. Modern mühendislik hesaplamalarıyla depreme dayanıklı ve uzun ömürlü çelik binalar inşa ediyoruz.',
+                mainImage: 'https://images.unsplash.com/photo-1516937941344-00b4e0337589?q=80&w=1470&auto=format&fit=crop',
+                features: ['Ağır Çelik Konstrüksiyon', 'Hafif Çelik Sistemler', 'Kaynaklı ve Bulonlu Birleşimler', 'Korozyon Korumalı Kaplama'],
+                gallery: [
+                    'https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1374&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1531834361040-503c51016892?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1470&auto=format&fit=crop'
+                ]
+            },
+            'betonarme-insaat': {
+                title: 'XYZ Betonarme İnşaat',
+                tagline: 'Geleneksel Güç, Modern Mühendislik.',
+                description: 'Betonarme inşaat projelerinizde, en yüksek standartlarda malzeme ve işçilik sunuyoruz. Endüstriyel ve konumsal betonarme projelerini temelden çatıya titizlikle yönetiyoruz.',
+                mainImage: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1470&auto=format&fit=crop',
+                features: ['Konvansiyonel Kalıp Sistemleri', 'Yüksek Mukavemetli Beton Uygulaması', 'Temel-Karkas İnşat', 'Endüstriyel Beton Zeminler'],
+                gallery: [
+                    'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?q=80&w=1632&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1516937941344-00b4e0337589?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1631&auto=format&fit=crop'
+                ]
+            },
+            'prefabrik': {
+                title: 'BlokXYZ Prefabrik',
+                tagline: 'Modüler Çözümler, Sarsılmaz Güven.',
+                description: 'BlokXYZ markamızla ürettiğimiz prefabrik duvar panelleri ve modüler yapı elemanları, inşaat süresini %40 oranında kısaltırken yalıtım ve dayanıklılık konusunda en üst standartları sağlar. Kişiye ve projeye özel üretim yapabiliyoruz.',
+                mainImage: 'https://images.unsplash.com/photo-1590486803833-1c5dc8ddd4c8?q=80&w=1374&auto=format&fit=crop',
+                features: ['Yüksek Yalıtımlı Duvar Panelleri', 'Hızlı Montaj Teknolojisi', 'Depreme Dayanıklı Modüler Sistem', 'Çevre Dostu Üretim'],
+                gallery: [
+                    'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1384&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1475&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1470&auto=format&fit=crop'
+                ]
+            },
+            'celik-villa': {
+                title: 'XYZ Çelik Villa',
+                tagline: 'Doğa ile İç İçe, Çelik Kadar Sağlam.',
+                description: 'Modern yaşam alanlarını hafif çelik teknolojisiyle buluşturuyoruz. Geleneksel yapılara göre çok daha güvenilir ve hızlı teslim edilen çelik villalarımız, estetik tasarımlarıyla hayallerinizdeki evi sunuyor.',
+                mainImage: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1470&auto=format&fit=crop',
+                features: ['Hafif Çelik Karkas Yapı', 'Modern İç ve Dış Dekorasyon', 'Hızlı İnşa Süreci', 'Enerji Verimli Yalıtım'],
+                gallery: [
+                    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1475&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1600566753151-384129cf4e3e?q=80&w=1470&auto=format&fit=crop'
+                ]
+            },
+            'geoteknik': {
+                title: 'Geoteknik Jet Grout',
+                tagline: 'Temelin Altındaki Mühendislik.',
+                description: 'Zayıf zeminlerde yapının güvenliğini sağlamak için Jet Grout ve derin karıştırma yöntemlerini kullanıyoruz. Geoteknik verileri titizlikle inceleyerek en uygun zemin iyileştirme yöntemini belirliyoruz.',
+                mainImage: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1374&auto=format&fit=crop',
+                features: ['Jet Grouting Uygulamaları', 'Zemin Delme ve Enjeksiyon', 'Derin Temel Sistemleri', 'İksa Yapıları'],
+                gallery: [
+                    'https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=1470&auto=format&fit=crop'
+                ]
+            },
+            'xyzpark': {
+                title: 'XYZPark Kent Mobilyaları',
+                tagline: 'Şehri Yaşanılır Kılan Detaylar.',
+                description: 'Sosyal alanlar, parklar ve kamusal alanlar için modern kent mobilyaları tasarlıyoruz. Dayanıklı metal işleme yeteneğimizi, dış mekan estetiğiyle birleştiriyoruz.',
+                mainImage: 'https://images.unsplash.com/photo-1519817650390-64a93db51149?q=80&w=1459&auto=format&fit=crop',
+                features: ['Estetik Bank ve Oturma Grupları', 'Modern Durak Tasarımları', 'Aydınlatma Direkleri', 'Dış Mekan Dayanıklı Boya'],
+                gallery: [
+                    'https://images.unsplash.com/photo-1577086664693-894d8405334a?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1516937941344-00b4e0337589?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1519817650390-64a93db51149?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1470252646218-919519408903?q=80&w=1470&auto=format&fit=crop'
+                ]
+            }
+        };
+
+        async function loadComponent(elementId, componentPath) {
+            try {
+                const response = await fetch(componentPath);
+                if (!response.ok) throw new Error(`Could not load ${componentPath}`);
+                const html = await response.text();
+                const container = document.getElementById(elementId);
+                container.innerHTML = html;
+            } catch (error) {
+                console.error('Component loading error:', error);
+            }
+        }
+
+        async function initApp() {
+            await Promise.all([
+                loadComponent('mobile-menu-root', 'components/mobile-menu.html'),
+                loadComponent('detail-hero-root', 'components/detail-hero.html'),
+                loadComponent('detail-content-root', 'components/detail-content.html'),
+                loadComponent('detail-sidebar-root', 'components/detail-sidebar.html'),
+                loadComponent('social-sidebar-root', 'components/social-sidebar.html')
+            ]);
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const serviceKey = urlParams.get('hizmet') || 'proje-tasarim';
+            const data = servicesData[serviceKey];
+
+            if (data) {
+                document.title = `${data.title} - XYZ Mühendislik`;
+
+                // Hero UI update
+                setTimeout(() => {
+                    const heroTitle = document.getElementById('service-main-title');
+                    if (heroTitle) {
+                        if (data.title.includes(' ')) {
+                            const words = data.title.split(' ');
+                            const last = words.pop();
+                            heroTitle.innerHTML = `${words.join(' ')} <span class="text-orange">${last}</span>`;
+                        } else {
+                            heroTitle.innerText = data.title;
+                        }
+                    }
+                    const heroTag = document.getElementById('service-tagline');
+                    if (heroTag) heroTag.innerText = data.tagline;
+                    const heroImg = document.getElementById('hero-bg');
+                    if (heroImg) heroImg.style.backgroundImage = `url('${data.mainImage}')`;
+                }, 100);
+
+                // Content UI update
+                setTimeout(() => {
+                    const title = document.getElementById('service-title');
+                    if (title) title.innerText = data.title;
+                    const desc = document.getElementById('service-description');
+                    if (desc) desc.innerText = data.description;
+
+                    const featuresList = document.getElementById('features-list');
+                    if (featuresList) {
+                        featuresList.className = 'features-list-modern';
+                        featuresList.innerHTML = '';
+                        data.features.forEach(feat => {
+                            const li = document.createElement('li');
+                            li.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${feat}`;
+                            featuresList.appendChild(li);
+                        });
+                    }
+                }, 100);
+
+                // Gallery
+                const gallery = document.getElementById('gallery-container');
+                if (gallery) {
+                    gallery.innerHTML = '';
+                    data.gallery.forEach(imgUrl => {
+                        const div = document.createElement('div');
+                        div.className = 'gallery-item';
+                        div.innerHTML = `
+                            <img src="${imgUrl}" alt="Galeri">
+                            <div class="gallery-overlay"></div>
+                        `;
+                        div.onclick = () => {
+                            const modal = document.getElementById('lightbox-modal');
+                            const modalImg = document.getElementById('lightbox-img');
+                            modal.style.display = "flex";
+                            modalImg.src = imgUrl;
+                        };
+                        gallery.appendChild(div);
+                    });
+                }
+
+                // Slider
+                document.getElementById('gallery-prev').onclick = () => {
+                    gallery.scrollBy({ left: -430, behavior: 'smooth' });
+                };
+                document.getElementById('gallery-next').onclick = () => {
+                    gallery.scrollBy({ left: 430, behavior: 'smooth' });
+                };
+
+                // Lightbox
+                document.getElementById('lightbox-close').onclick = () => {
+                    document.getElementById('lightbox-modal').style.display = "none";
+                };
+                window.onclick = (e) => {
+                    if (e.target.classList.contains('lightbox')) {
+                        document.getElementById('lightbox-modal').style.display = "none";
+                    }
+                }
+            }
+        }
+
+        initApp();
+    </script>
+</body>
+
+</html>

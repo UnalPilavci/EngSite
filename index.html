@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xyz Mühendislik | Çelik, Prefabrik ve Endüstriyel İnşaat Çözümleri</title>
+    <meta name="description"
+        content="Endüstriyel sanayi tesisleri, xyz villa ve prefabrik imalatlarda yüksek teknoloji ile estetik, ekonomik ve anahtar teslim çözümler sunuyoruz. Hemen teklif alın!">
+
+    <!-- Google Fonts: Montserrat & Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Main StyleSheet (Path adjusted to root) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="reveal">
+    <div id="header-root"></div>
+
+    <main>
+        <div id="hero-root"></div>
+        <div id="about-root"></div>
+        <div id="services-root"></div>
+        <div id="features-root"></div>
+        <div id="projects-root"></div>
+        <div id="references-root"></div>
+        <div id="contact-form-root"></div>
+    </main>
+
+    <div id="footer-root"></div>
+    <div id="social-sidebar-root"></div>
+
+    <!-- Component Loader Script -->
+    <script>
+        async function loadComponent(elementId, componentPath) {
+            try {
+                const response = await fetch(componentPath);
+                if (!response.ok) throw new Error(`Could not load ${componentPath}`);
+                const html = await response.text();
+                const container = document.getElementById(elementId);
+                container.innerHTML = html;
+
+                // Execute scripts within the component
+                const scripts = container.querySelectorAll('script');
+                scripts.forEach(oldScript => {
+                    const newScript = document.createElement('script');
+                    Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
+                    newScript.appendChild(document.createTextNode(oldScript.innerHTML));
+                    oldScript.parentNode.replaceChild(newScript, oldScript);
+                });
+            } catch (error) {
+                console.error('Component loading error:', error);
+            }
+        }
+
+        async function initApp() {
+            // Load components sequentially to maintain some structure or concurrently for speed
+            await Promise.all([
+                loadComponent('header-root', 'components/header.html'),
+                loadComponent('hero-root', 'components/hero.html'),
+                loadComponent('about-root', 'components/about.html'),
+                loadComponent('services-root', 'components/services.html'),
+                loadComponent('features-root', 'components/features.html'),
+                loadComponent('projects-root', 'components/projects.html'),
+                loadComponent('references-root', 'components/references.html'),
+                loadComponent('contact-form-root', 'components/contact-form.html'),
+                loadComponent('footer-root', 'components/footer.html'),
+                loadComponent('social-sidebar-root', 'components/social-sidebar.html')
+            ]);
+
+            // Re-initialize main script logic if necessary
+            // Since script.js relies on elements being in DOM, we might need to load it AFTER components
+            const mainScript = document.createElement('script');
+            mainScript.type = 'module';
+            mainScript.src = 'script.js';
+            document.body.appendChild(mainScript);
+
+            // Handle URL Hash (scroll to section after loading)
+            if (window.location.hash) {
+                // Remove the jump-to-id behavior initially by scrolling to top
+                window.scrollTo(0, 0);
+                setTimeout(() => {
+                    const target = document.querySelector(window.location.hash);
+                    if (target) {
+                        const headerOffset = 80;
+                        const elementPosition = target.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                }, 600);
+            }
+        }
+
+
+
+        initApp();
+    </script>
+</body>
+
+</html>

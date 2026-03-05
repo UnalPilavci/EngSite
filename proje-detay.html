@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proje Detayı - XYZ MÜHENDİSLİK</title>
+
+    <!-- Google Fonts: Montserrat & Roboto & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Main StyleSheet (Path adjusted to root) -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/detail.css">
+</head>
+
+<body class="reveal">
+
+
+    <div id="project-hero-root"></div>
+
+    <div class="container">
+        <div id="project-summary-root"></div>
+        <div id="project-details-root"></div>
+    </div>
+
+    <!-- Full Width Gallery Section -->
+    <section class="gallery-full-section">
+        <div class="container gallery-relative">
+            <h2 class="details-title"><i class="fa-solid fa-camera-retro text-orange"></i> Proje <span
+                    class="text-orange">Galerisi</span></h2>
+
+            <div class="gallery-slider-container">
+                <button class="slider-nav prev" id="gallery-prev"><i class="fas fa-chevron-left"></i></button>
+                <div class="image-gallery-grid-modern" id="gallery-container">
+                    <!-- Gallery images will be loaded here -->
+                </div>
+                <button class="slider-nav next" id="gallery-next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="lightbox">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+
+
+    <div id="project-other-root"></div>
+
+    <footer class="simple-footer">Unal tarafından geliştirilmiştir.</footer>
+    <div id="mobile-menu-root"></div>
+    <div id="social-sidebar-root"></div>
+
+    <!-- Component Loader & Data Logic -->
+    <script>
+        const projectData = {
+            'fabrika': {
+                title: 'Kayseri OSB Tekstil Fabrikası',
+                category: 'Endüstriyel İnşaat',
+                location: 'Kayseri, Türkiye',
+                date: 'Ağustos 2023',
+                area: '12.000 m²',
+                type: 'Ağır Çelik',
+                desc: 'Organize Sanayi Bölgesi\'nde bulunan bu tekstil fabrikası, geniş açıklıklara sahip çelik konstrüksiyon yapısı ile modern üretimin tüm gerekliliklerini karşılamaktadır. Projede 45 metrelik kolon açıklıkları kullanılarak iç mekan verimliliği maksimize edilmiştir.',
+                service: 'Anahtar Teslim İnşaat',
+                client: 'Global Tekstil A.Ş.',
+                duration: '8 Ay',
+                certs: 'ISO 9001, Deprem Yönetmeliği',
+                heroImg: 'https://images.unsplash.com/photo-1516937941344-00b4e0337589?q=80&w=1470&auto=format&fit=crop',
+                gallery: [
+                    'https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1374&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?q=80&w=1632&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1470&auto=format&fit=crop'
+                ]
+            },
+            'villa': {
+                title: 'Erciyes Konakları Örnek Villa',
+                category: 'XYZ Çelik Villa',
+                location: 'Hacılar, Kayseri',
+                date: 'Mayıs 2023',
+                area: '350 m²',
+                type: 'Hafif Çelik',
+                desc: 'Yılmaz Yapı Grubu ile birlikte yürütülen Erciyes Konakları projesinin örnek villa ünitesi, hafif çelik teknolojisinin lüks konut mimarisiyle buluştuğu prestijli bir projedir. Estetik tasarım ve yüksek enerji verimliliği odaklı inşa edilmiştir.',
+                service: 'Pre-Fabrike Konut İnşaatı',
+                client: 'Yılmaz Yapı Grubu',
+                duration: '4 Ay',
+                certs: 'A+ Enerji Kimlik Belgesi',
+                heroImg: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1470&auto=format&fit=crop',
+                gallery: [
+                    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1471&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1475&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1470&auto=format&fit=crop'
+                ]
+            },
+            'zemin': {
+                title: 'Sanayi Sitesi Zemin Güçlendirme',
+                category: 'Geoteknik Jet Grout',
+                location: 'Kayseri, Türkiye',
+                date: 'Mart 2023',
+                area: '2.500 m²',
+                type: 'Geoteknik Uygulama',
+                desc: 'Sanayi bölgesindeki ağır tonajlı araç trafiği ve yapı yüklerine uygun zemin taşıma kapasitesi oluşturmak amacıyla yürütülen bu geoteknik projede, Jet Grout ve derin karıştırma teknikleri uygulanarak sürdürülebilir bir alt yapı sağlanmıştır.',
+                service: 'Derin Temel İyileştirme',
+                client: 'Kayseri Sanayi Geliştirme İdaresi',
+                duration: '2 Ay',
+                certs: 'Zemin Güvenlik Onayı',
+                heroImg: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1374&auto=format&fit=crop',
+                gallery: [
+                    'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1470&auto=format&fit=crop'
+                ]
+            },
+            'lojistik': {
+                title: 'Gıda Lojistik Merkezi',
+                category: 'Endüstriyel İnşaat',
+                location: 'Nevşehir, Türkiye',
+                date: 'Ocak 2024',
+                area: '18.000 m²',
+                type: 'Çelik Hangar',
+                desc: 'Bölgenin en büyük gıda lojistik merkezi olarak tasarlanan bu projede, -18 ve +4 derece soğuk hava depoları ile geniş sevkiyat alanları entegre edilmiştir. Çelik yapının sağladığı hız sayesinde tesis hedeflenen tarihten 2 ay önce teslim edilmiştir.',
+                service: 'Lojistik Tesisi İnşası',
+                client: 'Anadolu Gıda Ltd.',
+                duration: '10 Ay',
+                certs: 'Gıda Güvenliği Standartları',
+                heroImg: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1470&auto=format&fit=crop',
+                gallery: [
+                    'https://images.unsplash.com/photo-1553413077-190dd305871c?q=80&w=1335&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1533158326339-7f3cf2404354?q=80&w=1368&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1631&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1470&auto=format&fit=crop'
+                ]
+            },
+            'meydan': {
+                title: 'Belediye Meydan Projesi',
+                category: 'XYZPark',
+                location: 'Kayseri, Türkiye',
+                date: 'Eylül 2023',
+                area: '4.500 m²',
+                type: 'Kent Mobilyaları',
+                desc: 'XYZPark markamızla hayata geçirdiğimiz Meydan Projesi, modüler oturma grupları, akıllı aydınlatma direkleri ve estetik çevre düzenlemesi ile şehre yeni bir soluk getirmiştir. Modern tasarım anlayışıyla her yaş grubuna hitap etmektedir.',
+                service: 'Kent Mobilyaları Tasarımı',
+                client: 'Merkez Belediyesi',
+                duration: '3 Ay',
+                certs: 'TSE Kent Mobilyaları Uygunluk',
+                heroImg: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1484&auto=format&fit=crop',
+                gallery: [
+                    'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1553413077-190dd305871c?q=80&w=1470&auto=format&fit=crop'
+                ]
+            },
+            'bag-evi': {
+                title: 'Eko-Turizm Tatil Köyü Üniteleri',
+                category: 'XYZ Çelik Villa',
+                location: 'Niğde, Türkiye',
+                date: 'Haziran 2023',
+                area: '85 m²',
+                type: 'Modüler Çelik',
+                desc: 'Doğa Life Turizm İşletmeleri için tasarlanan bu modüler çelik üniteler, eko-turizm konseptine uygun olarak hızlı montaj ve minimum çevresel etki prensibiyle tamamlanmıştır. Turizm sezonuna yetiştirilmesi planlanan proje, rekor sürede teslim edilmiştir.',
+                service: 'Modüler Yapı Sistemleri',
+                client: 'Doğa Life Turizm İşletmeleri',
+                duration: '1.5 Ay',
+                certs: 'Sürdürülebilir Yapı Sertifikası',
+                heroImg: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1470&auto=format&fit=crop',
+                gallery: [
+                    'https://images.unsplash.com/photo-1518780664697-55e3ad937233?q=80&w=1365&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1464146072230-91cabc968266?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?q=80&w=1474&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1470&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1470&auto=format&fit=crop'
+                ]
+            }
+        };
+
+        async function loadComponent(elementId, componentPath) {
+            try {
+                const response = await fetch(componentPath);
+                if (!response.ok) throw new Error(`Could not load ${componentPath}`);
+                const html = await response.text();
+                const container = document.getElementById(elementId);
+                container.innerHTML = html;
+            } catch (error) {
+                console.error('Component loading error:', error);
+            }
+        }
+
+        async function initApp() {
+            // Load base components
+            await Promise.all([
+                loadComponent('mobile-menu-root', 'components/mobile-menu.html'),
+                loadComponent('project-hero-root', 'components/project-hero.html'),
+                loadComponent('project-summary-root', 'components/project-summary.html'),
+                loadComponent('project-details-root', 'components/project-details.html'),
+                loadComponent('project-other-root', 'components/project-other.html'),
+                loadComponent('social-sidebar-root', 'components/social-sidebar.html')
+            ]);
+
+            // Data Population Logic
+            const urlParams = new URLSearchParams(window.location.search);
+            const pid = urlParams.get('p') || 'fabrika';
+            const project = projectData[pid];
+
+            if (project) {
+                document.title = `${project.title} - XYZ MÜHENDİSLİK`;
+
+                // Hero Population
+                document.getElementById('project-hero').style.backgroundImage = `url('${project.heroImg}')`;
+                document.getElementById('project-badge').innerText = project.category;
+                const titleElement = document.getElementById('project-main-title');
+                const words = project.title.split(' ');
+                if (words.length > 1) {
+                    const lastWord = words.pop();
+                    titleElement.innerHTML = `${words.join(' ')} <span class="text-orange">${lastWord}</span>`;
+                } else {
+                    titleElement.innerText = project.title;
+                }
+
+                // Summary Population
+                document.getElementById('info-location').innerText = project.location;
+                document.getElementById('info-date').innerText = project.date;
+                document.getElementById('info-area').innerText = project.area;
+                document.getElementById('info-type').innerText = project.type;
+
+                // Details Population
+                if (document.getElementById('project-long-desc'))
+                    document.getElementById('project-long-desc').innerText = project.desc;
+
+                if (document.getElementById('spec-service')) document.getElementById('spec-service').innerText = project.service;
+                if (document.getElementById('spec-client')) document.getElementById('spec-client').innerText = project.client;
+                if (document.getElementById('spec-duration')) document.getElementById('spec-duration').innerText = project.duration;
+                if (document.getElementById('spec-cert')) document.getElementById('spec-cert').innerText = project.certs;
+
+                // Gallery
+                const galleryContainer = document.getElementById('gallery-container');
+                if (galleryContainer) {
+                    galleryContainer.innerHTML = ''; // Clear existing
+                    project.gallery.forEach(imgUrl => {
+                        const item = document.createElement('div');
+                        item.className = 'gallery-photo';
+                        item.innerHTML = `<img src="${imgUrl}" alt="Proje Detay">`;
+
+                        // Lightbox Event
+                        item.onclick = () => {
+                            const modal = document.getElementById('lightbox-modal');
+                            const modalImg = document.getElementById('lightbox-img');
+                            modal.style.display = "flex";
+                            modalImg.src = imgUrl;
+                        };
+
+                        galleryContainer.appendChild(item);
+                    });
+                }
+
+                // Slider Controls
+                document.getElementById('gallery-prev').onclick = () => {
+                    galleryContainer.scrollBy({ left: -galleryContainer.offsetWidth, behavior: 'smooth' });
+                };
+                document.getElementById('gallery-next').onclick = () => {
+                    galleryContainer.scrollBy({ left: galleryContainer.offsetWidth, behavior: 'smooth' });
+                };
+
+                // Close Lightbox
+                document.getElementById('lightbox-close').onclick = () => {
+                    document.getElementById('lightbox-modal').style.display = "none";
+                };
+                window.onclick = (event) => {
+                    if (event.target == document.getElementById('lightbox-modal')) {
+                        document.getElementById('lightbox-modal').style.display = "none";
+                    }
+                };
+
+
+
+                // Other Projects
+                const otherProjectsContainer = document.getElementById('other-projects-list');
+                const otherIds = Object.keys(projectData).filter(id => id !== pid);
+                otherIds.slice(0, 3).forEach(id => {
+                    const p = projectData[id];
+                    const card = document.createElement('a');
+                    card.href = `proje-detay.html?p=${id}`;
+                    card.className = 'other-project-card';
+                    card.innerHTML = `
+                        <img src="${p.heroImg}" class="other-project-img" alt="${p.title}">
+                        <div class="other-project-info">
+                            <span class="other-project-category">${p.category}</span>
+                            <h4 class="other-project-title">${p.title}</h4>
+                        </div>
+                    `;
+                    otherProjectsContainer.appendChild(card);
+                });
+            }
+
+            const mainScript = document.createElement('script');
+            mainScript.type = 'module';
+            mainScript.src = 'script.js';
+            document.body.appendChild(mainScript);
+        }
+
+        initApp();
+    </script>
+</body>
+
+</html>

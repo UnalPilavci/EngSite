@@ -1,0 +1,165 @@
+/* =========================================================================
+   LAYOUT & UTILITY CLASSES
+   ========================================================================= */
+
+.container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-sm);
+}
+
+@media (min-width: 768px) {
+    .container {
+        padding: 0 var(--spacing-md);
+    }
+}
+
+@media (min-width: 1024px) {
+    .container {
+        padding: 0 var(--spacing-lg);
+    }
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mt-1 {
+    margin-top: var(--spacing-sm);
+}
+
+.mt-2 {
+    margin-top: var(--spacing-md);
+}
+
+.mt-3 {
+    margin-top: var(--spacing-lg);
+}
+
+.mt-4 {
+    margin-top: var(--spacing-xl);
+}
+
+.mb-1 {
+    margin-bottom: var(--spacing-sm);
+}
+
+.mb-2 {
+    margin-bottom: var(--spacing-md);
+}
+
+.mb-3 {
+    margin-bottom: var(--spacing-lg);
+}
+
+.mb-4 {
+    margin-bottom: var(--spacing-xl);
+}
+
+/* Common Section Styles */
+.section {
+    padding: var(--spacing-xl) 0;
+}
+
+.section-dark {
+    background-color: var(--bg-dark-primary);
+    color: var(--text-dark-primary);
+}
+
+.section-dark h1,
+.section-dark h2,
+.section-dark h3 {
+    color: white;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.section-subtitle {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    max-width: 800px;
+    margin: 0 auto var(--spacing-xl);
+}
+
+.section-dark .section-subtitle {
+    color: var(--text-dark-secondary);
+}
+
+.section-badge {
+    display: inline-block;
+    padding: 0.25rem 1rem;
+    background-color: rgba(249, 115, 22, 0.1);
+    color: var(--color-orange);
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.badge-dark {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-steel-light);
+}
+
+/* Utilities */
+.text-orange {
+    color: var(--color-orange) !important;
+}
+
+.text-navy {
+    color: var(--color-navy) !important;
+}
+
+.text-white {
+    color: white !important;
+}
+
+.bg-primary {
+    background-color: var(--bg-primary) !important;
+}
+
+.bg-secondary {
+    background-color: var(--bg-secondary) !important;
+}
+
+.reveal {
+    overflow-x: hidden;
+}
+
+.mobile-hint {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .section {
+        padding: var(--spacing-lg) 0;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .section-subtitle {
+        font-size: 0.9rem;
+        margin-bottom: var(--spacing-md);
+    }
+
+    .section-badge {
+        font-size: 0.8rem;
+        padding: 6px 14px;
+    }
+
+    .mobile-hint {
+        display: block;
+        margin-top: 12px;
+        color: var(--color-orange);
+        font-weight: 700;
+        font-size: 0.85rem;
+    }
+}

@@ -1,0 +1,40 @@
+<!-- Mobile Menu Toggle Button -->
+<button class="mobile-menu-toggle" aria-label="Toggle Menu">
+    <i class="fa-solid fa-bars"></i>
+</button>
+
+<!-- Mobile Menu JS Behavior -->
+<script>
+    (function () {
+        const initMobileMenu = () => {
+            const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+            const nav = document.querySelector('.nav');
+
+            if (mobileMenuToggle && nav) {
+                // Remove existing listeners to prevent duplicates
+                const newToggle = mobileMenuToggle.cloneNode(true);
+                mobileMenuToggle.parentNode.replaceChild(newToggle, mobileMenuToggle);
+
+                newToggle.addEventListener('click', () => {
+                    nav.classList.toggle('active');
+                    const icon = newToggle.querySelector('i');
+                    if (nav.classList.contains('active')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-xmark');
+                    } else {
+                        icon.classList.remove('fa-xmark');
+                        icon.classList.add('fa-bars');
+                        document.querySelectorAll('.nav-item-dropdown').forEach(d => d.classList.remove('active'));
+                    }
+                });
+            }
+        };
+
+        // Initialize if DOM is already ready or wait for it
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initMobileMenu);
+        } else {
+            initMobileMenu();
+        }
+    })();
+</script>

@@ -1,0 +1,29 @@
+/* =========================================================================
+   XYZ MÜHENDİSLİK - MAIN STYLESHEET ENTRY POINT
+   Modular Architecture
+   ========================================================================= */
+
+/* Core Styles */
+@import url('css/variables.css');
+@import url('css/reset.css');
+@import url('css/animations.css');
+@import url('css/layout.css');
+@import url('css/components.css');
+
+/* Global Components */
+@import url('css/header.css');
+@import url('css/footer.css');
+@import url('css/social-sidebar.css');
+
+/* Home Page Sections */
+@import url('css/hero.css');
+@import url('css/about.css');
+@import url('css/services.css');
+@import url('css/features.css');
+@import url('css/projects.css');
+@import url('css/testimonials.css');
+@import url('css/contact.css');
+
+/* Page Specific Styles */
+@import url('css/detail.css');
+@import url('css/project.css');
