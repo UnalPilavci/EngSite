@@ -1,32 +1,147 @@
-# EngSite - Modern Mühendislik ve İnşaat Çözümleri
+# EngSite - Modern Engineering Solutions
 
-EngSite, mühendislik firmaları için tasarlanmış, modern, yüksek performanslı ve modüler bir kurumsal web sitesi şablonudur. Çelik yapılar, endüstriyel inşaat, prefabrik sistemler ve geoteknik çözümler gibi teknik uzmanlık gerektiren alanları şık ve profesyonel bir şekilde sergiler.
+EngSite is a **modern, high-performance and modular corporate website template** designed for engineering companies.
 
-## 🚀 Öne Çıkan Özellikler
-
-- **Modüler HTML Mimarisi:** Header, Footer ve yan menüler gibi tekrar eden bileşenler dinamik olarak yüklenir, bu da bakımı kolaylaştırır.
-- **Premium Tasarım:** Karanlık mod (Dark Mode) desteği, cam efektli (Glassmorphism) yan çubuk ve akıcı animasyonlarla zengin görsel deneyim.
-- **Dinamik İçerik Yönetimi:** Hizmet ve proje detay sayfaları URL parametreleri ile tek bir şablon üzerinden yönetilir.
-- **Tam Duyarlı (Responsive):** Mobil, tablet ve masaüstü cihazlar için optimize edilmiş kusursuz yerleşim.
-- **Performans ve SEO:** Hafif yapısı, optimize edilmiş CSS ve SEO uyumlu semantik HTML yapısı ile arama motorlarına dost.
-
-## 🛠 Kullanılan Teknolojiler
-
-- **Core:** HTML5, Modern CSS3 (Vanilla), ES6+ JavaScript.
-- **İkonlar:** FontAwesome 6 (Pro-ready).
-- **Tipografi:** Google Fonts (Outfit, Montserrat, Roboto).
-- **Animasyonlar:** Custom CSS transitions & JS Intersection Observer.
-
-## 📁 Proje Yapısı
-
-- `index.html`: Ana sayfa iskeleti ve bileşen yükleyici.
-- `hizmet-detay.html` & `proje-detay.html`: Dinamik içerik şablonları.
-- `components/`: Tekrar kullanılabilir HTML parçaları (Hero, About, Services, vb.).
-- `css/`: Sayfa bazlı özel stiller ve global tema dosyaları.
-- `js/`: Modüler JavaScript fonksiyonları ve uygulama mantığı.
-- `style.css`: Ana stil ve tasarım sistemi.
-- `script.js`: Uygulama başlatıcı ve bileşen entegrasyonu.
+EngSite focuses on **clean architecture, responsive design and modular structure**, making it easy to maintain and extend for real-world engineering company websites.
 
 ---
-© 2026 EngSite. Profesyonel Mühendislik Çözümleri.
 
+## 🚀 Key Features
+
+- **Modular HTML Architecture**  
+  Reusable components such as Header, Footer and Sidebars are dynamically loaded to simplify maintenance and scalability.
+
+- **Premium Design**  
+  Includes **Dark Mode support**, **Glassmorphism sidebar**, and smooth UI animations for a modern visual experience.
+
+- **Dynamic Content Management**  
+  Service and project detail pages are generated dynamically using **URL parameters**, allowing flexible content handling with a single template.
+
+- **Fully Responsive Layout**  
+  Optimized for **mobile, tablet and desktop devices** to ensure a seamless experience across all screen sizes.
+
+- **Performance & SEO Friendly**  
+  Lightweight structure with optimized CSS and **semantic HTML** for better search engine visibility.
+
+---
+
+## 🛠 Technologies Used
+
+**Core Technologies**
+
+- HTML5  
+- Modern CSS3 (Vanilla CSS)  
+- ES6+ JavaScript  
+
+**Libraries & Tools**
+
+- FontAwesome 6 (Icons)  
+- Google Fonts (Outfit, Montserrat, Roboto)
+
+**Animations**
+
+- Custom CSS Transitions  
+- JavaScript Intersection Observer  
+
+---
+
+## 📁 Project Structure
+
+```
+EngSite
+│
+├── index.html
+├── hizmet-detay.html
+├── proje-detay.html
+│
+├── components/
+│   ├── hero.html
+│   ├── about.html
+│   ├── services.html
+│   ├── ...
+│
+├── css/
+│   ├── layout.css
+│   ├── services.css
+│   ├── detail.css
+│   ├── ...
+│   
+├── js/
+│   ├── script.js
+│   ├── sliders.js
+│   ├── ...
+│   
+├── style.css
+├── script.css
+└── README.md
+```
+
+**index.html**  
+Main entry point and component loader.
+
+**components/**  
+Reusable HTML sections used across multiple pages.
+
+**css/**  
+Page-specific styles and global layout styling.
+
+**js/**  
+Modular JavaScript functions and application logic.
+
+---
+
+# ⚙️ How to Run the Project
+
+### 1️⃣ Clone the Repository
+
+```bash
+git clone https://github.com/UnalPilavci/EngSite.git
+```
+
+### 2️⃣ Navigate to Project Folder
+
+```bash
+cd EngSite
+```
+
+### 3️⃣ Run the Website
+
+Open the following file in your browser:
+
+```
+index.html
+```
+
+For better development experience you can use **VS Code Live Server extension**.
+
+---
+
+# 👨‍💻 Developer
+
+This project was developed by **Ünal Pilavcı**.
+
+---
+
+## 🌐 Connect With Me
+
+[![GitHub](https://img.shields.io/badge/GitHub-Profile-black?style=for-the-badge&logo=github)](https://github.com/UnalPilavci)
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/%C3%BCnal-p-a7bb2a24a/)
+
+---
+
+# ⭐ Support the Project
+
+If you find this project useful, please consider **starring the repository**.
+
+It helps the project grow and motivates further development.
+
+⭐ **Don't forget to leave a Star!**
+
+---
+
+# ❤️ Credits
+
+This project was developed with **❤️ and Engineering Passion**.
+
+© 2026 EngSite – Professional Engineering Solutions.
